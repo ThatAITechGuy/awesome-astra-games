@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Awesome Astra Games — Live-Verified Directory</title>
+  <style>
+    :root {
+      --bg: #090d16; --panel: #111827; --border: #1f2937;
+      --text: #f3f4f6; --muted: #9ca3af; --accent: #38bdf8;
+      --good: #10b981; --chip: #1e293b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top right, #111c33 0%, var(--bg) 52%);
+      color: var(--text); line-height: 1.5;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .nav-pill {
+      text-decoration: none; color: #cbd5e1; background: var(--panel); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    }
+    .nav-pill.active, .nav-pill:hover { border-color: var(--accent); color: #fff; background: #16243a; }
+    h1 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 42px); letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); max-width: 780px; margin: 0 0 22px; font-size: 16px; }
+    .stats { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .stat {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 16px; font-size: 13px; color: #cbd5e1;
+    }
+    .stat b { color: var(--good); font-size: 16px; margin-right: 4px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    input, select {
+      background: var(--panel); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 14px; font-size: 14px;
+    }
+    input { flex: 1 1 280px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+    .card {
+      background: rgba(17, 24, 39, 0.92); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; display: flex; flex-direction: column; gap: 10px; transition: border-color .15s;
+    }
+    .card:hover { border-color: var(--accent); }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .repo-link { color: #7dd3fc; font-weight: 700; text-decoration: none; word-break: break-word; font-size: 15px; }
+    .repo-link:hover { text-decoration: underline; }
+    .stars {
+      background: #1e293b; color: #fbbf24; font-weight: 700; font-size: 12px;
+      padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .cat { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #94a3b8; }
+    .desc { font-size: 13.5px; color: #d1d5db; flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { background: var(--chip); color: #93c5fd; font-size: 11px; padding: 2px 8px; border-radius: 6px; }
+    .section-title { margin: 40px 0 14px; font-size: 22px; }
+    .prompt-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; margin-bottom: 12px;
+    }
+    .prompt-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .copy-btn {
+      background: #1d4ed8; color: #fff; border: none; border-radius: 6px; padding: 6px 12px;
+      cursor: pointer; font-size: 12px; font-weight: 600;
+    }
+    .copy-btn:hover { background: #2563eb; }
+    pre {
+      margin: 0; white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px; color: #e2e8f0; background: #0b1120; padding: 12px; border-radius: 8px;
+      border: 1px solid #1e293b;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav"><a class="nav-pill " href="https://github.com/ThatAITechGuy/awesome-astra-videos" target="_blank" rel="noopener">Astra Videos</a> <a class="nav-pill " href="https://github.com/ThatAITechGuy/awesome-claude-videos" target="_blank" rel="noopener">Claude Videos</a> <a class="nav-pill active" href="https://github.com/ThatAITechGuy/awesome-astra-games" target="_blank" rel="noopener">Astra Games</a> <a class="nav-pill " href="https://github.com/ThatAITechGuy/awesome-claude-games" target="_blank" rel="noopener">Claude Games</a></nav>
+    <h1>Awesome Astra Games</h1>
+    <p class="subtitle">Curated, live-verified GPT-6.3 Astra & Codex browser games, 3D WebGL/Three.js worlds, multi-agent game studios, Unity/Godot bridges, and anti-blocky 3D QA.</p>
+    <div class="stats" id="stats"></div>
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search repositories, engines, skills, tags..." />
+      <select id="cat"><option value="">All Categories</option></select>
+      <select id="sort">
+        <option value="stars">Sort: Most Stars</option>
+        <option value="name">Sort: A -> Z</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+    <h2 class="section-title">Copyable Anti-Cartoon &amp; Production Prompt Blueprints</h2>
+    <div id="prompts"></div>
+  </div>
+  <script>
+    const DATA = {"name": "awesome-astra-games", "owner": "ThatAITechGuy", "title": "Awesome Astra Games", "tagline": "Curated, live-verified GPT-6.3 Astra & Codex browser games, 3D WebGL/Three.js worlds, multi-agent game studios, Unity/Godot bridges, and anti-blocky 3D QA.", "ecosystem": "GPT-6.3 Astra & Codex", "domain": "game", "verified_date": "2026-12-28", "verified_utc": "2026-12-28T14:29:18+00:00", "entry_count": 27, "entries": [{"repo": "flowith-ai/awesome-gpt-6.3-astra", "url": "https://github.com/flowith-ai/awesome-gpt-6.3-astra", "category": "Playable Astra Game Directories & Prompt Vaults", "summary": "2,908 community GPT-6.3 Astra builds including hundreds of live playable 3D WebGL & Canvas games.", "tags": ["2,908 Works", "Live Demos"], "stars": 1104, "forks": 115, "language": "JavaScript", "license": "CC0-1.0", "pushed_at": "2026-12-27T15:25:51Z", "verified_http_200": true}, {"repo": "momozi1996/awesome-gpt-6.3-astra-games", "url": "https://github.com/momozi1996/awesome-gpt-6.3-astra-games", "category": "Playable Astra Game Directories & Prompt Vaults", "summary": "400+ playable browser AI/indie games built with GPT-6.3 Astra paired with 200+ original prompts.", "tags": ["400+ Games", "200+ Prompts"], "stars": 318, "forks": 53, "language": "Multi", "license": "MIT", "pushed_at": "2026-12-28T06:31:04Z", "verified_http_200": true}, {"repo": "fengyiqicoder/awesome-gpt-6.3-astra", "url": "https://github.com/fengyiqicoder/awesome-gpt-6.3-astra", "category": "Playable Astra Game Directories & Prompt Vaults", "summary": "473 link-checked GPT-6.3 Astra games, 3D worlds, and interactive web builds in 10 languages.", "tags": ["Link-Checked", "3D Worlds"], "stars": 114, "forks": 10, "language": "Multi", "license": "CC0-1.0", "pushed_at": "2026-12-19T05:56:04Z", "verified_http_200": true}, {"repo": "aigameshq/awesome-astra-games", "url": "https://github.com/aigameshq/awesome-astra-games", "category": "Playable Astra Game Directories & Prompt Vaults", "summary": "Curated directory of 368 AI browser games, 3D WebGL demos, and community projects made with GPT-6.3 Astra.", "tags": ["368 Games", "WebGL"], "stars": 70, "forks": 17, "language": "JavaScript", "license": "MIT", "pushed_at": "2026-12-28T07:55:18Z", "verified_http_200": true}, {"repo": "JackChen-me/awesome-gpt-6.3-astra-games", "url": "https://github.com/JackChen-me/awesome-gpt-6.3-astra-games", "category": "Playable Astra Game Directories & Prompt Vaults", "summary": "Browser-playable GPT-6.3 Astra games with one-click copyable prompts.", "tags": ["Playable", "Prompts"], "stars": 61, "forks": 3, "language": "Multi", "license": "CC0-1.0", "pushed_at": "2026-12-28T00:48:05Z", "verified_http_200": true}, {"repo": "xianyu110/awesome-gpt-6-astra", "url": "https://github.com/xianyu110/awesome-gpt-6-astra", "category": "Playable Astra Game Directories & Prompt Vaults", "summary": "Merged community catalog of GPT-6 Astra games, interactive demos, prompts, and benchmarks.", "tags": ["Catalog", "Benchmarks"], "stars": 42, "forks": 6, "language": "JavaScript", "license": "CC0-1.0", "pushed_at": "2026-12-26T08:37:59Z", "verified_http_200": true}, {"repo": "yangzhou-chaofan/awesome-gpt6-astra-game-prompts", "url": "https://github.com/yangzhou-chaofan/awesome-gpt6-astra-game-prompts", "category": "Playable Astra Game Directories & Prompt Vaults", "summary": "Dedicated prompt collection for generating playable GPT-6 Astra games.", "tags": ["Prompts", "Recipes"], "stars": 17, "forks": 1, "language": "HTML", "license": "CC0-1.0", "pushed_at": "2026-10-21T20:02:03Z", "verified_http_200": true}, {"repo": "gdfsdjj145/awesome-gpt-6.3-astra-games", "url": "https://github.com/gdfsdjj145/awesome-gpt-6.3-astra-games", "category": "Playable Astra Game Directories & Prompt Vaults", "summary": "Curated 3D worlds (Blender-Python -> Three.js / WebGPU / Unreal) & 60fps Game-Feel Agent Skills.", "tags": ["Three.js", "WebGPU", "60 FPS"], "stars": 8, "forks": 3, "language": "Multi", "license": "MIT", "pushed_at": "2026-12-17T09:10:28Z", "verified_http_200": true}, {"repo": "openHacking/pine-island-demo", "url": "https://github.com/openHacking/pine-island-demo", "category": "Playable Astra Game Directories & Prompt Vaults", "summary": "Pine & Tide — cozy playable 3D island prototype combining GPT-6 Astra, Blender, and Three.js.", "tags": ["Three.js", "Blender", "Prototype"], "stars": 3, "forks": 1, "language": "JavaScript", "license": "Unspecified", "pushed_at": "2026-09-29T05:28:58Z", "verified_http_200": true}, {"repo": "TripoGrowthLab/awesome-astra-6-3-games", "url": "https://github.com/TripoGrowthLab/awesome-astra-6-3-games", "category": "Playable Astra Game Directories & Prompt Vaults", "summary": "Playable browser 3D racing, combat, and flight games built with GPT-6.3 Astra.", "tags": ["3D Racing", "Flight"], "stars": 2, "forks": 0, "language": "JavaScript", "license": "Unspecified", "pushed_at": "2026-12-28T08:07:48Z", "verified_http_200": true}, {"repo": "gamedev-skills/awesome-gamedev-agent-skills", "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills", "category": "Multi-Agent Codex & Astra Game Studios", "summary": "82 game development agent skills + iterative Game Loop playtester across Godot, Unity, Unreal, Bevy, Phaser & Three.js.", "tags": ["82 Skills", "Playtest Loop"], "stars": 18838, "forks": 2037, "language": "Python", "license": "Apache-2.0", "pushed_at": "2026-12-27T18:47:32Z", "verified_http_200": true}, {"repo": "donvito/codex-astra-luna-orchestrator", "url": "https://github.com/donvito/codex-astra-luna-orchestrator", "category": "Multi-Agent Codex & Astra Game Studios", "summary": "Use GPT-6.3 Astra/Sol as orchestrator and Luna as worker subagents in Codex.", "tags": ["Orchestrator", "Multi-Agent"], "stars": 1762, "forks": 144, "language": "Python", "license": "Apache-2.0", "pushed_at": "2026-10-01T18:28:01Z", "verified_http_200": true}, {"repo": "51bodila/101-percent-of-astra-6.3", "url": "https://github.com/51bodila/101-percent-of-astra-6.3", "category": "Multi-Agent Codex & Astra Game Studios", "summary": "Production AGENTS.md playbook for unlocking peak engineering reliability from GPT-6.3 Astra.", "tags": ["AGENTS.md", "Playbook"], "stars": 1606, "forks": 94, "language": "PowerShell", "license": "MIT", "pushed_at": "2026-12-18T17:55:35Z", "verified_http_200": true}, {"repo": "guangyuspace/codex-gamestudio-skill", "url": "https://github.com/guangyuspace/codex-gamestudio-skill", "category": "Multi-Agent Codex & Astra Game Studios", "summary": "Multi-role game studio workflow skill designed for Codex.", "tags": ["Multi-Role", "Skill"], "stars": 138, "forks": 19, "language": "Multi", "license": "NOASSERTION", "pushed_at": "2026-08-10T03:33:51Z", "verified_http_200": true}, {"repo": "merlinhu1/codex-game-studio", "url": "https://github.com/merlinhu1/codex-game-studio", "category": "Multi-Agent Codex & Astra Game Studios", "summary": "Codex-native CLI scaffolding local game studios with bounded prompts and hard-failing validation.", "tags": ["CLI", "Validation"], "stars": 88, "forks": 8, "language": "TypeScript", "license": "MIT", "pushed_at": "2026-08-09T23:06:32Z", "verified_http_200": true}, {"repo": "akhilm2223/unity-codex-astra-games", "url": "https://github.com/akhilm2223/unity-codex-astra-games", "category": "Multi-Agent Codex & Astra Game Studios", "summary": "Build Unity 6 games with Codex and GPT-6.3 Astra: 11 skills, 4 C# tools, Unity MCP setup, and debugging exercises.", "tags": ["Unity 6", "Unity MCP", "C#"], "stars": 34, "forks": 4, "language": "C#", "license": "MIT", "pushed_at": "2026-12-19T18:16:50Z", "verified_http_200": true}, {"repo": "jackli12/codex-game-studio", "url": "https://github.com/jackli12/codex-game-studio", "category": "Multi-Agent Codex & Astra Game Studios", "summary": "Reusable Codex-native game development skills pack.", "tags": ["Skills Pack", "Codex"], "stars": 27, "forks": 10, "language": "Multi", "license": "MIT", "pushed_at": "2026-10-21T12:25:00Z", "verified_http_200": true}, {"repo": "Dimillian/CodexGame", "url": "https://github.com/Dimillian/CodexGame", "category": "Multi-Agent Codex & Astra Game Studios", "summary": "Interactive sandbox game populated and played by live Codex agents.", "tags": ["Agent Sandbox", "TypeScript"], "stars": 16, "forks": 1, "language": "TypeScript", "license": "Unspecified", "pushed_at": "2026-02-14T14:12:09Z", "verified_http_200": true}, {"repo": "BoyinGlasses/Agents-Game-Studio", "url": "https://github.com/BoyinGlasses/Agents-Game-Studio", "category": "Multi-Agent Codex & Astra Game Studios", "summary": "49 specialist game studio roles and starter templates for Godot, Unity, and Unreal.", "tags": ["49 Roles", "Godot/Unity/UE"], "stars": 13, "forks": 2, "language": "Python", "license": "MIT", "pushed_at": "2026-12-19T01:04:32Z", "verified_http_200": true}, {"repo": "hongyuanc/codex-game-studios", "url": "https://github.com/hongyuanc/codex-game-studios", "category": "Multi-Agent Codex & Astra Game Studios", "summary": "Tiered GPT-6.3 routing, transactional engine packs, lifecycle hooks, and cross-platform validation.", "tags": ["Engine Packs", "Validation"], "stars": 5, "forks": 0, "language": "Python", "license": "MIT", "pushed_at": "2026-12-19T05:15:46Z", "verified_http_200": true}, {"repo": "CloudAI-X/threejs-skills", "url": "https://github.com/CloudAI-X/threejs-skills", "category": "Three.js, WebGL & 3D Game Engine Skills", "summary": "Production Three.js, shader, lighting, and WebGL agent skills for coding agents.", "tags": ["Three.js", "Shaders"], "stars": 5788, "forks": 689, "language": "Multi", "license": "MIT", "pushed_at": "2026-12-23T18:37:17Z", "verified_http_200": true}, {"repo": "mlt131220/Astral3D", "url": "https://github.com/mlt131220/Astral3D", "category": "Three.js, WebGL & 3D Game Engine Skills", "summary": "Free open-source Vue3 + Three.js 3D engine & editor with CAD preview, particle systems, and plugins.", "tags": ["3D Engine", "CAD", "Three.js"], "stars": 2529, "forks": 508, "language": "JavaScript", "license": "Apache-2.0", "pushed_at": "2026-12-14T13:37:58Z", "verified_http_200": true}, {"repo": "mintdotgg/mint-threejs-skills", "url": "https://github.com/mintdotgg/mint-threejs-skills", "category": "Three.js, WebGL & 3D Game Engine Skills", "summary": "Three.js game skills paired with GLB asset tooling and 9,251 free CC0 3D models.", "tags": ["GLB", "9,251 CC0 Models"], "stars": 129, "forks": 12, "language": "JavaScript", "license": "MIT", "pushed_at": "2026-12-24T09:51:59Z", "verified_http_200": true}, {"repo": "cesartevisual/threejs-skills", "url": "https://github.com/cesartevisual/threejs-skills", "category": "Three.js, WebGL & 3D Game Engine Skills", "summary": "26 Three.js, React Three Fiber, and WebGPU agent skills for Codex, Claude Code & Cursor.", "tags": ["26 Skills", "WebGPU", "R3F"], "stars": 37, "forks": 7, "language": "Multi", "license": "MIT", "pushed_at": "2026-12-23T19:23:43Z", "verified_http_200": true}, {"repo": "ThatAITechGuy/teleion-neural-scene-lab", "url": "https://github.com/ThatAITechGuy/teleion-neural-scene-lab", "category": "Open-Source Playable AAA Three.js Studios & Anti-Blocky 3D Benchmarks", "summary": "12+ Offline Playable AAA Three.js r188 Worlds (Tokyo Midnight Racer, Storm Carrier v2 Flight Sim, Living Physics Lighthouse, Orbital 6DoF Zero-G Docking, Deep-Sea Submersible, 1.2M-Tri Real-CAD M4) + Directed Anti-Cartoon Guarding Loop.", "tags": ["Playable 3D", "Three.js r188", "Guard Graph"], "stars": 0, "forks": 0, "language": "HTML", "license": "Unspecified", "pushed_at": "2026-12-28T01:29:01Z", "verified_http_200": true}, {"repo": "ThatAITechGuy/game-rendering-lexicon", "url": "https://github.com/ThatAITechGuy/game-rendering-lexicon", "category": "Open-Source Playable AAA Three.js Studios & Anti-Blocky 3D Benchmarks", "summary": "2,918-term 11-domain Video Game Rendering Lexicon, 14 Spatial-Tree AI/ML Architectures, and Weighted Fidelity Critic.", "tags": ["2,918 Terms", "Rendering", "Critic"], "stars": 0, "forks": 0, "language": "HTML", "license": "MIT", "pushed_at": "2026-12-28T00:01:51Z", "verified_http_200": true}, {"repo": "ThatAITechGuy/teleion-quadtree-hyperrealism", "url": "https://github.com/ThatAITechGuy/teleion-quadtree-hyperrealism", "category": "Open-Source Playable AAA Three.js Studios & Anti-Blocky 3D Benchmarks", "summary": "Adaptive Quadtree/Octree, Real-CAD Aerospace Fleet, and Beyond-Forza PBR WebGL2 Studios.", "tags": ["Quadtree", "Beyond-Forza PBR"], "stars": 0, "forks": 0, "language": "Python", "license": "MIT", "pushed_at": "2026-12-28T13:56:24Z", "verified_http_200": true}], "prompts": [{"name": "60 FPS Anti-Blocky Three.js r188 Vehicle / Flight Game Loop", "tags": ["Three.js r188", "Real CAD", "60 FPS", "Playable"], "prompt": "Build a zero-CDN offline Three.js r188 playable 3D game with real CAD/photogrammetry meshes (zero bare BoxGeometry buildings or low-poly vehicles), 2K scanned PBR terrain/road with GPU LEADR normal broadening, real 32-bit .hdr IBL, GTAOPass contact shadows, fixed-timestep physics (dt clamped <= 0.05s), procedural WebAudio engine/wind audio (unlocked on interaction), and an automated Playwright playtest verifying 0 console errors and >= 45 FPS."}, {"name": "Multi-Agent Codex Game Studio Sprint (Design -> Build -> Playtest)", "tags": ["Codex", "Multi-Agent", "Playtest Loop", "Guardrails"], "prompt": "Run a 3-role Codex game loop: (1) Gameplay Architect defines crisp controls, state machine, win/loss loop, and physics invariants; (2) 3D Graphics Engineer builds beveled PBR assets, contact AO, and cohesive Kodak/filmic color palette (OKLab P90 <= 0.15); (3) Automated QA Playtester drives headless Chromium inputs, captures 4 screenshots + 3 macro crops, and blocks shipping until zero visual defects and zero uncaught exceptions remain."}, {"name": "Unity 6 / Godot 4 Scene IR Cross-Engine Prototype", "tags": ["Godot 4", "Unity 6", "Scene IR", "MCP"], "prompt": "Generate a clean engine-neutral Scene IR JSON (camera rig, terrain heightfield, lighting rig, gameplay spawns, physics colliders) and compile it cleanly into both a playable WebGL2 Three.js preview and a Godot 4 / Unity 6 project with automated collider & camera-clipping unit tests."}]};
+    const qEl = document.getElementById('q');
+    const catEl = document.getElementById('cat');
+    const sortEl = document.getElementById('sort');
+    const gridEl = document.getElementById('grid');
+    const statsEl = document.getElementById('stats');
+    const promptsEl = document.getElementById('prompts');
+
+    const cats = [...new Set(DATA.entries.map(e => e.category))];
+    cats.forEach(c => {
+      const o = document.createElement('option'); o.value = c; o.textContent = c; catEl.appendChild(o);
+    });
+
+    const totalStars = DATA.entries.reduce((a, b) => a + (b.stars || 0), 0);
+    statsEl.innerHTML = `
+      <div class="stat"><b>${DATA.entries.length}</b> Verified Live Repos</div>
+      <div class="stat"><b>${totalStars.toLocaleString()}</b> Combined GitHub Stars</div>
+      <div class="stat"><b>${cats.length}</b> Curated Categories</div>
+      <div class="stat"><b>100%</b> HTTP 200 Verified (${DATA.verified_date})</div>
+    `;
+
+    function render() {
+      const q = qEl.value.trim().toLowerCase();
+      const c = catEl.value;
+      const s = sortEl.value;
+      let items = DATA.entries.filter(e => {
+        if (c && e.category !== c) return false;
+        if (!q) return true;
+        return (e.repo + ' ' + e.summary + ' ' + e.category + ' ' + (e.tags || []).join(' ')).toLowerCase().includes(q);
+      });
+      items.sort((a, b) => s === 'stars' ? (b.stars - a.stars) : a.repo.localeCompare(b.repo));
+      gridEl.innerHTML = items.map(e => `
+        <article class="card">
+          <div class="cat">${e.category}</div>
+          <div class="card-head">
+            <a class="repo-link" href="${e.url}" target="_blank" rel="noopener">${e.repo}</a>
+            <span class="stars">&#9733; ${e.stars.toLocaleString()}</span>
+          </div>
+          <div class="desc">${e.summary}</div>
+          <div class="tags">${(e.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}</div>
+        </article>
+      `).join('');
+    }
+
+    promptsEl.innerHTML = (DATA.prompts || []).map((p, idx) => `
+      <div class="prompt-card">
+        <div class="prompt-top">
+          <strong>${p.name}</strong>
+          <button class="copy-btn" onclick="copyPrompt(${idx}, this)">Copy Prompt</button>
+        </div>
+        <pre id="prompt-${idx}">${p.prompt}</pre>
+      </div>
+    `).join('');
+
+    window.copyPrompt = (idx, btn) => {
+      navigator.clipboard.writeText(DATA.prompts[idx].prompt).then(() => {
+        btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = 'Copy Prompt', 1400);
+      });
+    };
+
+    qEl.addEventListener('input', render);
+    catEl.addEventListener('change', render);
+    sortEl.addEventListener('change', render);
+    render();
+  </script>
+</body>
+</html>
