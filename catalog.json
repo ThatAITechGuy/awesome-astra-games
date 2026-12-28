@@ -6,8 +6,9 @@
   "ecosystem": "GPT-6.3 Astra & Codex",
   "domain": "game",
   "verified_date": "2026-12-28",
-  "verified_utc": "2026-12-28T14:29:18+00:00",
+  "verified_utc": "2026-12-28T15:21:12+00:00",
   "entry_count": 27,
+  "showcase_count": 6,
   "entries": [
     {
       "repo": "flowith-ai/awesome-gpt-6.3-astra",
@@ -18,8 +19,8 @@
         "2,908 Works",
         "Live Demos"
       ],
-      "stars": 1104,
-      "forks": 115,
+      "stars": 1109,
+      "forks": 116,
       "language": "JavaScript",
       "license": "CC0-1.0",
       "pushed_at": "2026-12-27T15:25:51Z",
@@ -86,7 +87,7 @@
       "forks": 3,
       "language": "Multi",
       "license": "CC0-1.0",
-      "pushed_at": "2026-12-28T00:48:05Z",
+      "pushed_at": "2026-12-28T15:19:38Z",
       "verified_http_200": true
     },
     {
@@ -180,8 +181,8 @@
         "82 Skills",
         "Playtest Loop"
       ],
-      "stars": 18838,
-      "forks": 2037,
+      "stars": 18849,
+      "forks": 2038,
       "language": "Python",
       "license": "Apache-2.0",
       "pushed_at": "2026-12-27T18:47:32Z",
@@ -341,8 +342,8 @@
         "Three.js",
         "Shaders"
       ],
-      "stars": 5788,
-      "forks": 689,
+      "stars": 5792,
+      "forks": 690,
       "language": "Multi",
       "license": "MIT",
       "pushed_at": "2026-12-23T18:37:17Z",
@@ -391,7 +392,7 @@
         "WebGPU",
         "R3F"
       ],
-      "stars": 37,
+      "stars": 38,
       "forks": 7,
       "language": "Multi",
       "license": "MIT",
@@ -412,7 +413,7 @@
       "forks": 0,
       "language": "HTML",
       "license": "Unspecified",
-      "pushed_at": "2026-12-28T01:29:01Z",
+      "pushed_at": "2026-12-28T15:17:57Z",
       "verified_http_200": true
     },
     {
